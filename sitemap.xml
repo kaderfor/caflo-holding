@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CAFLO HOLDING — sitemap. Remplacer VOTRE-DOMAINE par le domaine final. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://VOTRE-DOMAINE/index.html</loc><priority>1.0</priority></url>
+  <url><loc>https://VOTRE-DOMAINE/a-propos.html</loc><priority>0.8</priority></url>
+  <url><loc>https://VOTRE-DOMAINE/business-consulting.html</loc><priority>0.8</priority></url>
+  <url><loc>https://VOTRE-DOMAINE/medias.html</loc><priority>0.8</priority></url>
+  <url><loc>https://VOTRE-DOMAINE/logistique.html</loc><priority>0.8</priority></url>
+  <url><loc>https://VOTRE-DOMAINE/immobilier.html</loc><priority>0.8</priority></url>
+  <url><loc>https://VOTRE-DOMAINE/contact.html</loc><priority>0.7</priority></url>
+</urlset>

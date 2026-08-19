@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord — CAFLO HOLDING</title>
+  <meta name="description" content="Tableau de bord d'administration du site CAFLO HOLDING.">
+
+  <!-- Favicon (le fichier définitif sera ajouté à l'étape SEO) -->
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Google Fonts : Poppins (titres) + Inter (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Feuilles de style (le contenu CSS sera écrit à l'étape 3) -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body">
+  <div class="admin">
+
+    <!-- MENU LATÉRAL -->
+    <aside class="sidebar" aria-label="Menu d'administration">
+      <div class="sidebar__brand">
+        <img src="../assets/img/logo.png" alt="CAFLO Holding" data-logo width="140" height="44">
+      </div>
+      <nav class="sidebar__nav">
+        <ul>
+          <li><a href="#vehicules" class="sidebar__link sidebar__link--active" data-tab="vehicules">Véhicules</a></li>
+          <li><a href="#biens" class="sidebar__link" data-tab="biens">Immobilier</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="sidebar__logout" id="logout-btn">Déconnexion</button>
+    </aside>
+
+    <!-- CONTENU -->
+    <main class="admin__main" id="main">
+
+      <header class="admin__topbar">
+        <h1 class="admin__title">Tableau de bord</h1>
+        <p class="admin__user" data-user></p>
+      </header>
+
+      <!-- SECTION VÉHICULES -->
+      <section class="admin__section" id="vehicules" aria-labelledby="admin-vehicules-title" data-panel="vehicules">
+        <div class="admin__section-head">
+          <h2 id="admin-vehicules-title">Gestion des véhicules</h2>
+          <button type="button" class="btn btn--primary" data-add="vehicule">Ajouter un véhicule</button>
+        </div>
+        <div class="admin__table-wrap">
+          <table class="admin__table">
+            <thead>
+              <tr>
+                <th scope="col">Photo</th>
+                <th scope="col">Nom</th>
+                <th scope="col">Marque</th>
+                <th scope="col">Modèle</th>
+                <th scope="col">Prix</th>
+                <th scope="col">Disponibilité</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <!-- Lignes injectées depuis Firestore à l'étape 7 -->
+            <tbody id="vehicules-tbody" data-vehicules-tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION IMMOBILIER -->
+      <section class="admin__section" id="biens" aria-labelledby="admin-biens-title" data-panel="biens" hidden>
+        <div class="admin__section-head">
+          <h2 id="admin-biens-title">Gestion des biens immobiliers</h2>
+          <button type="button" class="btn btn--primary" data-add="bien">Ajouter un bien</button>
+        </div>
+        <div class="admin__table-wrap">
+          <table class="admin__table">
+            <thead>
+              <tr>
+                <th scope="col">Photo</th>
+                <th scope="col">Nom</th>
+                <th scope="col">Adresse</th>
+                <th scope="col">Prix</th>
+                <th scope="col">Chambres</th>
+                <th scope="col">Surface</th>
+                <th scope="col">Disponibilité</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <!-- Lignes injectées depuis Firestore à l'étape 8 -->
+            <tbody id="biens-tbody" data-biens-tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Fenêtre modale générique d'ajout / modification (formulaires ajoutés aux étapes 7-8) -->
+  <div class="modal" id="admin-modal" data-modal hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="modal__overlay" data-modal-close></div>
+    <div class="modal__content">
+      <button class="modal__close" type="button" aria-label="Fermer" data-modal-close>&times;</button>
+      <h2 class="modal__title" id="admin-modal-title" data-modal-title></h2>
+      <div class="modal__body" data-modal-body></div>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/admin/dashboard.js"></script>
+  <script type="module" src="../assets/js/admin/vehicules.js"></script>
+  <script type="module" src="../assets/js/admin/biens.js"></script>
+</body>
+</html>

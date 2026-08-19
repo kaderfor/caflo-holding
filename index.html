@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil — CAFLO HOLDING</title>
+  <meta name="description" content="CAFLO HOLDING — groupe spécialisé en Business Consulting, Logistique, Médias et Immobilier. Construisons une croissance durable.">
+  <meta name="theme-color" content="#16242B">
+  <meta name="author" content="kaderfor226">
+  <!-- Open Graph / réseaux sociaux (mettre l'URL absolue de og:image au déploiement) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CAFLO HOLDING">
+  <meta property="og:title" content="Accueil — CAFLO HOLDING">
+  <meta property="og:description" content="CAFLO HOLDING — groupe spécialisé en Business Consulting, Logistique, Médias et Immobilier. Construisons une croissance durable.">
+  <meta property="og:image" content="assets/img/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Accueil — CAFLO HOLDING">
+  <meta name="twitter:description" content="CAFLO HOLDING — groupe spécialisé en Business Consulting, Logistique, Médias et Immobilier. Construisons une croissance durable.">
+
+  <!-- Favicon (le fichier définitif sera ajouté à l'étape SEO) -->
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Google Fonts : Poppins (titres) + Inter (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Feuilles de style (le contenu CSS sera écrit à l'étape 3) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a href="index.html" class="header__logo" aria-label="CAFLO HOLDING — Accueil">
+        <!-- Logo hébergé sur Firebase : le src définitif sera injecté à l'étape 5.
+             L'image locale sert de repli pour ne jamais afficher un header vide. -->
+        <img src="assets/img/logo.png" alt="CAFLO Holding" class="header__logo-img" data-logo width="150" height="48">
+      </a>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <button class="nav__toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="primary-nav">
+          <span class="nav__bar"></span>
+          <span class="nav__bar"></span>
+          <span class="nav__bar"></span>
+        </button>
+
+        <ul class="nav__list" id="primary-nav">
+          <li><a href="index.html" class="nav__link nav__link--active" aria-current="page">Accueil</a></li>
+          <li><a href="a-propos.html" class="nav__link">À propos</a></li>
+          <li><a href="business-consulting.html" class="nav__link">Business Consulting</a></li>
+          <li><a href="medias.html" class="nav__link">Médias</a></li>
+          <li><a href="logistique.html" class="nav__link">Logistique</a></li>
+          <li><a href="immobilier.html" class="nav__link">Immobilier</a></li>
+          <li><a href="contact.html" class="nav__link nav__link--cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Business Consulting · Logistique · Médias · Immobilier</p>
+          <h1 class="hero__title">CAFLO HOLDING</h1>
+          <p class="hero__subtitle">Construisons une croissance durable, ensemble.</p>
+          <div class="hero__actions">
+            <a href="#domaines" class="btn btn--primary">Découvrir nos domaines</a>
+            <a href="contact.html" class="btn btn--ghost">Nous contacter</a>
+          </div>
+        </div>
+        <div class="hero__media">
+          <img src="assets/img/hero.jpg" alt="L'équipe de CAFLO HOLDING" class="hero__image" loading="eager" fetchpriority="high" width="1280" height="852">
+        </div>
+      </div>
+    </section>
+
+    <!-- PRÉSENTATION DU GROUPE -->
+    <section class="section intro" aria-labelledby="intro-title">
+      <div class="container">
+        <h2 id="intro-title" class="section__title">Un groupe, quatre expertises</h2>
+        <p class="section__lead">
+          CAFLO HOLDING réunit quatre pôles complémentaires au service des particuliers,
+          des entrepreneurs et des entreprises. Notre ambition : accompagner chaque projet
+          vers une croissance solide et durable.
+        </p>
+      </div>
+    </section>
+
+    <!-- NOS DOMAINES D'ACTIVITÉ -->
+    <section class="section domaines" id="domaines" aria-labelledby="domaines-title">
+      <div class="container">
+        <h2 id="domaines-title" class="section__title">Nos domaines d'activité</h2>
+        <div class="cards cards--4">
+
+          <article class="card domaine-card">
+            <h3 class="card__title">Business Consulting</h3>
+            <p class="card__text">Conseil, coaching, formation et accompagnement des entreprises.</p>
+            <a href="business-consulting.html" class="card__link">En savoir plus</a>
+          </article>
+
+          <article class="card domaine-card">
+            <h3 class="card__title">Médias</h3>
+            <p class="card__text">Audiovisuel, production vidéo, photographie et podcasts.</p>
+            <a href="medias.html" class="card__link">En savoir plus</a>
+          </article>
+
+          <article class="card domaine-card">
+            <h3 class="card__title">Logistique</h3>
+            <p class="card__text">Un parc de véhicules disponible pour vos besoins.</p>
+            <a href="logistique.html" class="card__link">En savoir plus</a>
+          </article>
+
+          <article class="card domaine-card">
+            <h3 class="card__title">Immobilier</h3>
+            <p class="card__text">Une sélection de biens pour habiter ou investir.</p>
+            <a href="immobilier.html" class="card__link">En savoir plus</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- POURQUOI CHOISIR CAFLO -->
+    <section class="section why" aria-labelledby="why-title">
+      <div class="container">
+        <h2 id="why-title" class="section__title">Pourquoi choisir CAFLO</h2>
+        <div class="cards cards--3">
+          <article class="card feature">
+            <h3 class="card__title">Expertise pluridisciplinaire</h3>
+            <p class="card__text">Quatre pôles complémentaires réunis sous une même exigence de qualité.</p>
+          </article>
+          <article class="card feature">
+            <h3 class="card__title">Accompagnement sur mesure</h3>
+            <p class="card__text">Des solutions adaptées à chaque profil : particulier, entrepreneur, entreprise.</p>
+          </article>
+          <article class="card feature">
+            <h3 class="card__title">Croissance durable</h3>
+            <p class="card__text">Une vision long terme au cœur de chacun de nos engagements.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOS VALEURS -->
+    <section class="section values" aria-labelledby="values-title">
+      <div class="container">
+        <h2 id="values-title" class="section__title">Nos valeurs</h2>
+        <ul class="values__list">
+          <li class="value">Confiance</li>
+          <li class="value">Excellence</li>
+          <li class="value">Engagement</li>
+          <li class="value">Innovation</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- QUELQUES CHIFFRES -->
+    <section class="section stats" aria-labelledby="stats-title">
+      <div class="container">
+        <h2 id="stats-title" class="section__title">Quelques chiffres</h2>
+        <div class="stats__grid">
+          <div class="stat"><span class="stat__number">4</span><span class="stat__label">Pôles d'activité</span></div>
+          <div class="stat"><span class="stat__number">+100</span><span class="stat__label">Clients accompagnés</span></div>
+          <div class="stat"><span class="stat__number">+50</span><span class="stat__label">Projets réalisés</span></div>
+          <div class="stat"><span class="stat__number">100%</span><span class="stat__label">Engagement</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="section cta-band" aria-labelledby="cta-title">
+      <div class="container cta-band__inner">
+        <h2 id="cta-title" class="cta-band__title">Prêt à bâtir votre croissance ?</h2>
+        <a href="contact.html" class="btn btn--primary">Contactez-nous</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+
+      <div class="footer__col footer__brand">
+        <img src="assets/img/logo.png" alt="CAFLO Holding" class="footer__logo" data-logo width="150" height="48">
+        <p class="footer__tagline">Construisons une croissance durable.</p>
+        <p class="footer__about">
+          CAFLO HOLDING est un groupe d'entreprises spécialisé en Business Consulting,
+          Logistique, Médias et Immobilier. Nous accompagnons particuliers, entrepreneurs
+          et entreprises vers une croissance durable.
+        </p>
+      </div>
+
+      <nav class="footer__col" aria-label="Pôles d'activité">
+        <h2 class="footer__title">Nos pôles</h2>
+        <ul class="footer__links">
+          <li><a href="business-consulting.html">Business Consulting</a></li>
+          <li><a href="medias.html">Médias</a></li>
+          <li><a href="logistique.html">Logistique</a></li>
+          <li><a href="immobilier.html">Immobilier</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Navigation">
+        <h2 class="footer__title">Navigation</h2>
+        <ul class="footer__links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin/login.html">Espace administrateur</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col footer__contact">
+        <h2 class="footer__title">Contact</h2>
+        <ul class="footer__contact-list">
+          <li><a href="tel:+22670603295">+226 70 60 32 95</a></li>
+          <li><a href="mailto:cafloholding@gmail.com">cafloholding@gmail.com</a></li>
+          <li><a href="https://wa.me/22670603295" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+        <ul class="footer__socials" aria-label="Réseaux sociaux">
+          <li><a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a></li>
+          <li><a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a></li>
+          <li><a href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">TikTok</a></li>
+          <li><a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container">
+        <p>&copy; <span data-year>2026</span> CAFLO HOLDING. Tous droits réservés. <span class="footer__credit">&middot; Conçu par <a href="https://kaderfor.github.io/portfolio-kader/" target="_blank" rel="noopener">kaderfor226</a></span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

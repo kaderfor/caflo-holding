@@ -1,0 +1,7 @@
+# CAFLO HOLDING — robots.txt
+# Remplacer VOTRE-DOMAINE par le domaine final (Netlify ou domaine perso).
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://VOTRE-DOMAINE/sitemap.xml

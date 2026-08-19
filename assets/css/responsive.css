@@ -1,0 +1,78 @@
+/* =========================================================================
+   CAFLO HOLDING — Responsive
+   Approche mobile-first : style.css définit le mobile, ce fichier ajoute
+   les paliers tablette (>= 640px) et desktop (>= 992px).
+   Chargé APRÈS style.css : les règles ci-dessous priment.
+   ========================================================================= */
+
+/* ============================ TABLETTE (>= 640px) ====================== */
+@media (min-width: 640px) {
+
+  .cards--2 { grid-template-columns: repeat(2, 1fr); }
+  .cards--3 { grid-template-columns: repeat(2, 1fr); }
+  .cards--4 { grid-template-columns: repeat(2, 1fr); }
+
+  .stats__grid { grid-template-columns: repeat(4, 1fr); }
+  .values__list { grid-template-columns: repeat(4, 1fr); }
+
+  .gallery__grid { grid-template-columns: repeat(3, 1fr); }
+
+  .cta-band__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ============================ DESKTOP (>= 992px) ======================= */
+@media (min-width: 992px) {
+
+  /* --- Navigation horizontale : plus de burger --- */
+  .nav__toggle { display: none; }
+
+  .nav__list {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-6);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+  .nav__link { padding: var(--space-2) 0; }
+  /* Soulignement animé au survol (desktop) */
+  .nav__link:not(.nav__link--cta)::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 100%; height: 2px;
+    background: var(--mint);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur) var(--ease);
+  }
+  .nav__link:not(.nav__link--cta):hover::after,
+  .nav__link--active:not(.nav__link--cta)::after { transform: scaleX(1); }
+
+  /* --- Hero en deux colonnes --- */
+  .hero__inner { grid-template-columns: 1.05fr 0.95fr; gap: var(--space-8); }
+  .hero__media { min-height: 420px; }
+
+  /* --- Grilles pleines --- */
+  .cards--3 { grid-template-columns: repeat(3, 1fr); }
+  .cards--4 { grid-template-columns: repeat(4, 1fr); }
+
+  /* --- Contact en deux colonnes --- */
+  .contact__grid { grid-template-columns: 1fr 1fr; align-items: start; }
+
+  /* --- Footer sur quatre colonnes --- */
+  .footer__grid { grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: var(--space-7); }
+}
+
+/* ============================ GRAND ÉCRAN (>= 1280px) ================== */
+@media (min-width: 1280px) {
+  .cards--3 { gap: var(--space-6); }
+}

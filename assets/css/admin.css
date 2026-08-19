@@ -1,0 +1,183 @@
+/* =========================================================================
+   CAFLO HOLDING — Back-office (connexion + tableau de bord)
+   À charger EN PLUS de style.css sur les pages du dossier /admin.
+   Réutilise les mêmes tokens (couleurs, typos, espacements).
+   ========================================================================= */
+
+.admin-body { background: var(--mist); }
+
+/* ============================ CONNEXION ================================ */
+.login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  background: radial-gradient(120% 120% at 50% -20%, var(--petrol-700), var(--petrol) 60%);
+}
+.login__card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: clamp(1.75rem, 5vw, 2.75rem);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+.login__logo img { height: 44px; margin: 0 auto var(--space-5); }
+.login__title { font-size: var(--fs-h3); margin-bottom: var(--space-2); }
+.login__subtitle { color: var(--slate); font-size: var(--fs-small); margin-bottom: var(--space-6); }
+.login__form { text-align: left; display: grid; gap: var(--space-4); }
+.login__submit { width: 100%; margin-top: var(--space-2); }
+.login__error {
+  background: rgba(200, 60, 60, 0.08);
+  color: #b3261e;
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  font-size: var(--fs-small);
+  margin: 0;
+}
+.login__back { display: inline-block; margin-top: var(--space-5); font-size: var(--fs-small); }
+
+/* ============================ CHAMPS DE FORMULAIRE ===================== */
+.field { display: grid; gap: var(--space-2); }
+.field__label { font-weight: 500; font-size: var(--fs-small); color: var(--ink); }
+.field__input,
+.field__select,
+.field__textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.field__input:focus,
+.field__select:focus,
+.field__textarea:focus {
+  outline: none;
+  border-color: var(--mint);
+  box-shadow: 0 0 0 3px rgba(111, 191, 154, 0.25);
+}
+.field__textarea { min-height: 110px; resize: vertical; }
+
+/* ============================ MISE EN PAGE DASHBOARD ================== */
+.admin { display: grid; grid-template-columns: 1fr; min-height: 100vh; }
+
+.sidebar {
+  background: var(--petrol);
+  color: var(--white);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.sidebar__brand img { height: 40px; }
+.sidebar__nav ul { display: flex; flex-direction: row; gap: var(--space-2); flex-wrap: wrap; }
+.sidebar__link {
+  display: block;
+  color: rgba(255,255,255,0.8);
+  font-family: var(--font-display);
+  font-weight: 500;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-sm);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.sidebar__link:hover { background: var(--petrol-700); color: var(--white); }
+.sidebar__link--active { background: var(--mint); color: var(--petrol); }
+.sidebar__logout {
+  margin-top: auto;
+  font: inherit;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--white);
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: var(--radius-pill);
+  padding: 0.7rem 1.2rem;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.sidebar__logout:hover { background: var(--white); color: var(--petrol); }
+
+.admin__main { padding: var(--space-6); }
+.admin__topbar {
+  display: flex; flex-wrap: wrap; gap: var(--space-3);
+  align-items: baseline; justify-content: space-between;
+  margin-bottom: var(--space-6);
+}
+.admin__title { margin: 0; font-size: var(--fs-h2); }
+.admin__user { color: var(--slate); font-size: var(--fs-small); margin: 0; }
+
+.admin__section-head {
+  display: flex; flex-wrap: wrap; gap: var(--space-4);
+  align-items: center; justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+.admin__section-head h2 { margin: 0; font-size: var(--fs-h3); }
+
+/* ============================ TABLEAUX ================================= */
+.admin__table-wrap {
+  overflow-x: auto;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.admin__table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.admin__table th,
+.admin__table td {
+  text-align: left;
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-small);
+}
+.admin__table th {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--slate);
+  background: var(--mist);
+  white-space: nowrap;
+}
+.admin__table tbody tr:last-child td { border-bottom: 0; }
+.admin__table tbody tr:hover { background: rgba(111,191,154,0.05); }
+.admin__table img { width: 56px; height: 40px; object-fit: cover; border-radius: 6px; }
+
+/* Boutons d'action dans les lignes */
+.table-action {
+  font: inherit; font-size: var(--fs-small); font-weight: 600;
+  border: 1px solid var(--line); background: var(--white);
+  border-radius: var(--radius-sm); padding: 0.35rem 0.75rem;
+  cursor: pointer; transition: all var(--dur) var(--ease);
+}
+.table-action--edit:hover { border-color: var(--mint); color: var(--mint-deep); }
+.table-action--delete:hover { border-color: #e0a3a0; color: #b3261e; }
+
+/* ============================ FORMULAIRES MODALE ====================== */
+.admin-form { display: grid; gap: var(--space-4); }
+.form-row { display: grid; gap: var(--space-4); }
+.form-error {
+  background: rgba(200, 60, 60, 0.08);
+  color: #b3261e;
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  font-size: var(--fs-small);
+  margin: 0;
+}
+.form-actions { display: flex; gap: var(--space-3); justify-content: flex-end; margin-top: var(--space-2); }
+.btn--dark { color: var(--ink); border-color: var(--line); }
+.btn--dark:hover { background: var(--mist); color: var(--ink); }
+
+@media (min-width: 560px) {
+  .form-row { grid-template-columns: 1fr 1fr; }
+  .form-row--3 { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+/* ============================ DESKTOP DASHBOARD ======================= */
+@media (min-width: 900px) {
+  .admin { grid-template-columns: 260px 1fr; }
+  .sidebar { min-height: 100vh; }
+  .sidebar__nav ul { flex-direction: column; }
+  .admin__main { padding: var(--space-7); }
+}
