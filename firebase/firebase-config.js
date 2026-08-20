@@ -23,3 +23,5 @@ export const firebaseConfig = {
 // Pour repasser le logo sur Firebase un jour : remettre ici l'URL https.
 // -------------------------------------------------------------------------
 export const LOGO_URL = "";
+export const CLOUDINARY_CLOUD_NAME = "h4s2nxus";
+export const CLOUDINARY_UPLOAD_PRESET = "caflosite";

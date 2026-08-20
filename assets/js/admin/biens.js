@@ -1,20 +1,18 @@
 // =========================================================================
 // CAFLO HOLDING — Gestion des biens immobiliers (back-office)
 // -------------------------------------------------------------------------
-// Même fonctionnement que les véhicules : ajout, modification, suppression,
-// téléversement d'image. Données -> Firestore (collection "biens"),
-// images -> Storage ("biens/"). Tableau en temps réel (onSnapshot).
+// Données -> Firestore (collection "biens").
+// Images  -> Cloudinary (upload direct, gratuit, sans carte).
+// Tableau en temps réel (onSnapshot).
 // =========================================================================
 
-import { db, storage } from "../../../firebase/firebase-init.js";
+import { db } from "../../../firebase/firebase-init.js";
 import { openAdminModal, closeAdminModal } from "./dashboard.js";
+import { CLOUDINARY_CLOUD_NAME, CLOUDINARY_UPLOAD_PRESET } from "../../../firebase/firebase-config.js";
 import {
   collection, addDoc, updateDoc, deleteDoc, doc,
   onSnapshot, query, orderBy, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
-import {
-  ref, uploadBytes, getDownloadURL, deleteObject
-} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-storage.js";
 
 const COL = "biens";
 const tbody = document.querySelector("[data-biens-tbody]");
@@ -25,6 +23,18 @@ let cache = [];
 const prix = (n) => new Intl.NumberFormat("fr-FR").format(Number(n) || 0) + " FCFA";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* --- Téléversement d'une image vers Cloudinary ------------------------- */
+async function uploadToCloudinary(file) {
+  const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+  const form = new FormData();
+  form.append("file", file);
+  form.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+  const res = await fetch(url, { method: "POST", body: form });
+  if (!res.ok) throw new Error("Échec de l'envoi de l'image (vérifie le cloud name et le preset).");
+  const data = await res.json();
+  return data.secure_url;
+}
 
 /* --- Formulaire -------------------------------------------------------- */
 function formHTML(b = {}) {
@@ -103,16 +113,14 @@ function openForm(bien = {}) {
         surface: Number(form.surface.value) || 0,
         description: form.description.value.trim(),
       };
+
       const file = form.photo.files[0];
       if (file) {
-        const path = `${COL}/${Date.now()}_${file.name}`;
-        const snap = await uploadBytes(ref(storage, path), file);
-        data.imageUrl = await getDownloadURL(snap.ref);
-        data.imagePath = path;
+        data.imageUrl = await uploadToCloudinary(file);
       }
+
       if (bien.id) {
         await updateDoc(doc(db, COL, bien.id), data);
-        if (file && bien.imagePath) deleteObject(ref(storage, bien.imagePath)).catch(() => {});
       } else {
         data.createdAt = serverTimestamp();
         await addDoc(collection(db, COL), data);
@@ -131,7 +139,6 @@ async function removeBien(b) {
   if (!confirm(`Supprimer « ${b.nom} » ? Cette action est définitive.`)) return;
   try {
     await deleteDoc(doc(db, COL, b.id));
-    if (b.imagePath) deleteObject(ref(storage, b.imagePath)).catch(() => {});
   } catch (err) {
     alert("Suppression impossible : " + (err.message || err));
   }

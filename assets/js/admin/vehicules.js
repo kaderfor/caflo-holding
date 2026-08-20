@@ -2,32 +2,41 @@
 // CAFLO HOLDING — Gestion des véhicules (back-office)
 // -------------------------------------------------------------------------
 // Ajout, modification, suppression et téléversement des images des véhicules.
-// Données -> Firestore (collection "vehicules"), images -> Storage ("vehicules/").
+// Données -> Firestore (collection "vehicules").
+// Images  -> Cloudinary (upload direct, gratuit, sans carte).
 // Le tableau se met à jour en temps réel (onSnapshot) : toute modification
 // est immédiatement reflétée ici ET sur la page publique Logistique.
 // =========================================================================
 
-import { db, storage } from "../../../firebase/firebase-init.js";
+import { db } from "../../../firebase/firebase-init.js";
 import { openAdminModal, closeAdminModal } from "./dashboard.js";
+import { CLOUDINARY_CLOUD_NAME, CLOUDINARY_UPLOAD_PRESET } from "../../../firebase/firebase-config.js";
 import {
   collection, addDoc, updateDoc, deleteDoc, doc,
   onSnapshot, query, orderBy, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
-import {
-  ref, uploadBytes, getDownloadURL, deleteObject
-} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-storage.js";
 
 const COL = "vehicules";
 const tbody = document.querySelector("[data-vehicules-tbody]");
 const addBtn = document.querySelector('[data-add="vehicule"]');
 
-// Cache local des véhicules (pour pré-remplir le formulaire de modification)
 let cache = [];
 
-/* --- Utilitaires ------------------------------------------------------- */
 const prix = (n) => new Intl.NumberFormat("fr-FR").format(Number(n) || 0) + " FCFA";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* --- Téléversement d'une image vers Cloudinary ------------------------- */
+async function uploadToCloudinary(file) {
+  const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+  const form = new FormData();
+  form.append("file", file);
+  form.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+  const res = await fetch(url, { method: "POST", body: form });
+  if (!res.ok) throw new Error("Échec de l'envoi de l'image (vérifie le cloud name et le preset).");
+  const data = await res.json();
+  return data.secure_url; // URL https de l'image hébergée
+}
 
 /* --- Formulaire (ajout ou modification) -------------------------------- */
 function formHTML(v = {}) {
@@ -66,7 +75,7 @@ function formHTML(v = {}) {
       </div>
       <div class="field">
         <label class="field__label" for="v-photo">Photo ${v.id ? "(laisser vide pour conserver l'actuelle)" : ""}</label>
-        <input class="field__input" id="v-photo" name="photo" type="file" accept="image/*"${v.id ? "" : ""}>
+        <input class="field__input" id="v-photo" name="photo" type="file" accept="image/*">
       </div>
       <p class="form-error" id="v-error" role="alert" hidden></p>
       <div class="form-actions">
@@ -76,7 +85,6 @@ function formHTML(v = {}) {
     </form>`;
 }
 
-/* --- Ouvre le formulaire ---------------------------------------------- */
 function openForm(vehicule = {}) {
   openAdminModal(vehicule.id ? "Modifier le véhicule" : "Ajouter un véhicule", formHTML(vehicule));
   const form = document.getElementById("vehicule-form");
@@ -88,7 +96,6 @@ function openForm(vehicule = {}) {
     errorBox.hidden = true;
     submitBtn.disabled = true;
     submitBtn.textContent = "Enregistrement…";
-
     try {
       const data = {
         nom: form.nom.value.trim(),
@@ -101,19 +108,11 @@ function openForm(vehicule = {}) {
 
       const file = form.photo.files[0];
       if (file) {
-        // Téléverse la nouvelle image puis récupère son URL
-        const path = `${COL}/${Date.now()}_${file.name}`;
-        const snap = await uploadBytes(ref(storage, path), file);
-        data.imageUrl = await getDownloadURL(snap.ref);
-        data.imagePath = path;
+        data.imageUrl = await uploadToCloudinary(file);
       }
 
       if (vehicule.id) {
         await updateDoc(doc(db, COL, vehicule.id), data);
-        // Supprime l'ancienne image si elle a été remplacée
-        if (file && vehicule.imagePath) {
-          deleteObject(ref(storage, vehicule.imagePath)).catch(() => {});
-        }
       } else {
         data.createdAt = serverTimestamp();
         await addDoc(collection(db, COL), data);
@@ -128,18 +127,15 @@ function openForm(vehicule = {}) {
   });
 }
 
-/* --- Suppression ------------------------------------------------------- */
 async function removeVehicule(v) {
   if (!confirm(`Supprimer « ${v.nom} » ? Cette action est définitive.`)) return;
   try {
     await deleteDoc(doc(db, COL, v.id));
-    if (v.imagePath) deleteObject(ref(storage, v.imagePath)).catch(() => {});
   } catch (err) {
     alert("Suppression impossible : " + (err.message || err));
   }
 }
 
-/* --- Affichage du tableau (temps réel) -------------------------------- */
 function renderRows(list) {
   if (!tbody) return;
   if (!list.length) {
@@ -165,19 +161,13 @@ function renderRows(list) {
 
 function initVehicules() {
   if (!tbody) return;
-
-  // Bouton "Ajouter"
   if (addBtn) addBtn.addEventListener("click", () => openForm());
-
-  // Actions du tableau (délégation)
   tbody.addEventListener("click", (e) => {
     const edit = e.target.closest("[data-edit]");
     const del = e.target.closest("[data-del]");
     if (edit) openForm(cache.find((v) => v.id === edit.dataset.edit) || {});
     if (del) removeVehicule(cache.find((v) => v.id === del.dataset.del) || {});
   });
-
-  // Écoute temps réel de la collection, triée du plus récent au plus ancien
   const q = query(collection(db, COL), orderBy("createdAt", "desc"));
   onSnapshot(q, (snapshot) => {
     cache = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
